@@ -53,9 +53,13 @@ export default function ProductCard({ product, showBestSeller = false }: Product
     <Card className="card-hover overflow-hidden border-2 border-transparent hover:border-evbd-blue">
       <div className="relative">
         <img 
-          src="/attached_assets/Cart Battery Nation BATTERIES TRANS BG_1755534409586.png" 
+          src={product.images && product.images.length > 0 ? `/${product.images[0]}` : "/battery-product.png"}
           alt={product.altText}
           className="w-full h-48 object-contain bg-gray-50" 
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            target.src = "/battery-product.png";
+          }}
         />
         {showBestSeller && (
           <Badge className="absolute top-4 left-4 bg-evbd-green text-white">
