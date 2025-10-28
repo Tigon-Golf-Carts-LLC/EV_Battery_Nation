@@ -22,7 +22,7 @@ export default function Header() {
   return (
     <>
       {/* Top Bar */}
-      <div className="bg-evbd-blue text-white py-2">
+      <div className="bg-evbd-green text-white py-2">
         <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
           <div className="flex justify-center items-center text-xs sm:text-sm">
             <span className="hidden sm:inline mr-2">Expert Electric Vehicle Battery Support:</span>
