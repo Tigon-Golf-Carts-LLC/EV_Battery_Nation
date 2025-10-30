@@ -35,9 +35,10 @@ export default function Contact() {
   useDocumentHead({
     title: "Contact Electric Vehicle Battery Nation - Buy EV Batteries Direct",
     description: "Order electric vehicle batteries for Golf Carts, LSV, NEV & MSV from EV Battery Nation specialists. Get expert buying advice on 96+ battery configurations. Call 1-844-888-7732 to buy now!",
-    ogImage: "/og/logo.png",
-    ogImageWidth: 512,
-    ogImageHeight: 512
+    ogImage: "/evbn-logo.png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    keywords: "contact, electric vehicle battery support, battery experts, EV battery help, battery quote request, battery consultation"
   });
 
   const { toast } = useToast();

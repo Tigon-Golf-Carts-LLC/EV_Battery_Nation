@@ -18,9 +18,10 @@ export default function BatterySelector() {
   useDocumentHead({
     title: "Buy the Perfect Electric Vehicle Battery - Battery Selector | EV Battery Nation",
     description: "Use our Battery Selector Quiz to buy the optimal battery from our complete lineup of 96+ electric vehicle battery configurations for Golf Cart, LSV, NEV & MSV. Shop direct now! Call 1-844-888-7732.",
-    ogImage: "/og/logo.png",
-    ogImageWidth: 512,
-    ogImageHeight: 512
+    ogImage: "/evbn-logo.png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    keywords: "battery selector, battery finder, golf cart battery selector, electric vehicle battery tool, battery quiz, find my battery"
   });
 
   const [quizCompleted, setQuizCompleted] = useState(false);

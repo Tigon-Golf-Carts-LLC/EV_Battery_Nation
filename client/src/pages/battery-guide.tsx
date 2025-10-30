@@ -13,9 +13,14 @@ export default function BatteryGuide() {
   useDocumentHead({
     title: "Complete Electric Vehicle Battery Buying Guide 2025 | EV Battery Nation",
     description: "Everything you need to know before you buy Electric Vehicle Batteries - voltage configurations, technology options, and maintenance from EV Battery Nation experts. Shop now! Call 1-844-888-7732.",
-    ogImage: "/og/logo.png",
-    ogImageWidth: 512,
-    ogImageHeight: 512
+    ogImage: "/evbn-logo.png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    keywords: "battery guide, electric vehicle battery guide, battery maintenance, battery selection, battery types, EV battery advice, golf cart battery guide, lithium vs AGM batteries",
+    type: "article",
+    author: "Electric Vehicle Battery Nation Experts",
+    publishedTime: "2025-01-15T10:00:00Z",
+    modifiedTime: "2025-10-30T14:00:00Z"
   });
   const voltageGuide = [
     {

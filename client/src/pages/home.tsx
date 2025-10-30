@@ -17,9 +17,10 @@ export default function Home() {
   useDocumentHead({
     title: "Buy Electric Vehicle Batteries Direct | Golf Cart, LSV, NEV & MSV Batteries",
     description: "Shop Electric Vehicle Batteries Direct from Electric Vehicle Battery Nation! Order premium batteries for Golf Carts, LSV, NEV & MSV. 96+ battery configurations. Buy now & save! Call 1-844-888-7732.",
-    ogImage: "/hero-background.jpg",
+    ogImage: "/evbn-logo.png",
     ogImageWidth: 1200,
-    ogImageHeight: 630
+    ogImageHeight: 630,
+    keywords: "electric vehicle batteries, golf cart batteries, LSV batteries, NEV batteries, MSV batteries, EV Battery Nation, lithium batteries, AGM batteries, buy EV batteries direct"
   });
 
   const { data: products = [] } = useQuery<Product[]>({

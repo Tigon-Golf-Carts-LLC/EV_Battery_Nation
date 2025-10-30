@@ -6,9 +6,27 @@ export interface SEOData {
   ogImage?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
+  keywords?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  canonicalUrl?: string;
 }
 
-export function useDocumentHead({ title, description, ogImage, ogImageWidth, ogImageHeight }: SEOData) {
+export function useDocumentHead({ 
+  title, 
+  description, 
+  ogImage, 
+  ogImageWidth, 
+  ogImageHeight,
+  keywords,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
+  canonicalUrl
+}: SEOData) {
   useEffect(() => {
     // Update document title
     document.title = title;
@@ -22,6 +40,32 @@ export function useDocumentHead({ title, description, ogImage, ogImageWidth, ogI
       metaDescription.setAttribute('name', 'description');
       metaDescription.setAttribute('content', description);
       document.head.appendChild(metaDescription);
+    }
+
+    // Update or create keywords if provided
+    if (keywords) {
+      let metaKeywords = document.querySelector('meta[name="keywords"]');
+      if (metaKeywords) {
+        metaKeywords.setAttribute('content', keywords);
+      } else {
+        metaKeywords = document.createElement('meta');
+        metaKeywords.setAttribute('name', 'keywords');
+        metaKeywords.setAttribute('content', keywords);
+        document.head.appendChild(metaKeywords);
+      }
+    }
+
+    // Update author if provided
+    if (author) {
+      let metaAuthor = document.querySelector('meta[name="author"]');
+      if (metaAuthor) {
+        metaAuthor.setAttribute('content', author);
+      } else {
+        metaAuthor = document.createElement('meta');
+        metaAuthor.setAttribute('name', 'author');
+        metaAuthor.setAttribute('content', author);
+        document.head.appendChild(metaAuthor);
+      }
     }
 
     // Update or create Open Graph meta tags
@@ -53,13 +97,29 @@ export function useDocumentHead({ title, description, ogImage, ogImageWidth, ogI
     // Set Open Graph tags
     updateOrCreateMeta('og:title', title);
     updateOrCreateMeta('og:description', description);
-    updateOrCreateMeta('og:type', 'website');
-    updateOrCreateMeta('og:url', window.location.href);
+    updateOrCreateMeta('og:type', type);
+    updateOrCreateMeta('og:url', canonicalUrl || window.location.href);
+    updateOrCreateMeta('og:site_name', 'Electric Vehicle Battery Nation');
     
     if (ogImage) {
-      updateOrCreateMeta('og:image', ogImage);
+      const fullImageUrl = ogImage.startsWith('http') ? ogImage : `https://evbatterynation.com${ogImage}`;
+      updateOrCreateMeta('og:image', fullImageUrl);
       if (ogImageWidth) updateOrCreateMeta('og:image:width', ogImageWidth.toString());
       if (ogImageHeight) updateOrCreateMeta('og:image:height', ogImageHeight.toString());
+      updateOrCreateMeta('og:image:type', ogImage.endsWith('.png') ? 'image/png' : 'image/jpeg');
+    }
+
+    // Article-specific meta tags
+    if (type === 'article') {
+      if (publishedTime) {
+        updateOrCreateMeta('article:published_time', publishedTime);
+      }
+      if (modifiedTime) {
+        updateOrCreateMeta('article:modified_time', modifiedTime);
+      }
+      if (author) {
+        updateOrCreateMeta('article:author', author);
+      }
     }
 
     // Set Twitter Card tags
@@ -67,7 +127,20 @@ export function useDocumentHead({ title, description, ogImage, ogImageWidth, ogI
     updateOrCreateTwitterMeta('twitter:title', title);
     updateOrCreateTwitterMeta('twitter:description', description);
     if (ogImage) {
-      updateOrCreateTwitterMeta('twitter:image', ogImage);
+      const fullImageUrl = ogImage.startsWith('http') ? ogImage : `https://evbatterynation.com${ogImage}`;
+      updateOrCreateTwitterMeta('twitter:image', fullImageUrl);
     }
-  }, [title, description, ogImage, ogImageWidth, ogImageHeight]);
+
+    // Set canonical URL
+    const canonicalLinkUrl = canonicalUrl || window.location.href;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', canonicalLinkUrl);
+    } else {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      canonical.setAttribute('href', canonicalLinkUrl);
+      document.head.appendChild(canonical);
+    }
+  }, [title, description, ogImage, ogImageWidth, ogImageHeight, keywords, type, publishedTime, modifiedTime, author, canonicalUrl]);
 }
